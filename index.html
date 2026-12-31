@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ma Sói Bình Phước</title>
+<meta name="description" content="Mỗi người một điện thoại. Hệ thống chia vai và cầm nhịp, cả nhóm chỉ việc nghi ngờ nhau.">
+<meta property="og:title" content="Ma Sói Bình Phước">
+<meta property="og:description" content="Mỗi người một điện thoại, vào phòng là chơi.">
+<meta name="theme-color" content="#14213D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='24' fill='%23F5C443'/%3E%3Cpath transform='translate(7 7) scale(.7)' fill-rule='evenodd' fill='%2314213D' d='M7 4L17 13H31L41 4L44 24L33 35L24 45L15 35L4 24ZM13 21L16 26L22 27ZM35 21L32 26L26 27Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Phudu:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="js/net.js">
+<link rel="modulepreload" href="js/vendor/realtime.js">
+</head>
+<body>
+<div id="net" class="hide" role="status">Mất kết nối, đang thử lại...</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="app"><div class="spin"></div></div>
+<dialog id="dlg" aria-label="Thông tin"><div class="sheet" id="sheet"></div></dialog>
+<script>
+/* Lỡ gõ sai trong config.js thì báo, thay vì đứng ở vòng xoay mãi */
+addEventListener('error', function (e) {
+  var spin = document.querySelector('#app .spin');
+  if (!spin || (e.target !== window && e.target.tagName !== 'SCRIPT')) return;
+  document.getElementById('app').innerHTML = '<main class="wrap"><section class="card"><h2>Trang chưa chạy được</h2><p>Nếu bạn vừa sửa file config.js, hãy kiểm tra lại dấu nháy và dấu chấm phẩy. Nếu không, thử tải lại trang.</p><p class="small dim"></p></section></main>';
+  document.querySelector('#app .dim').textContent = e.message || 'Không tải được ' + (e.target.src || 'mã nguồn');
+}, true);
+</script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
