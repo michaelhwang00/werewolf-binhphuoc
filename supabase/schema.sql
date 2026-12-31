@@ -1,8 +1,3 @@
--- MA SÓI BÌNH PHƯỚC - bảng dữ liệu
--- Dán toàn bộ file này vào Supabase > SQL Editor rồi bấm Run. Chạy lại nhiều lần cũng không sao.
---
--- Trình duyệt KHÔNG đọc được các bảng này: chỉ hàm "masoi" (dùng khóa bí mật của máy chủ) mới đọc và ghi.
--- Nhờ vậy khóa công khai nằm trong trang web không lấy được vai của ai.
 
 create table if not exists public.ms_rooms (
   code       text primary key check (code ~ '^[A-Z]{4}$'),
